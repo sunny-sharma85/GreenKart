@@ -3,9 +3,40 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/AuthPage.css";
 
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "https://greenkart-0vx4.onrender.com"
-).replace(/\/+$/, "");
+const DEFAULT_API_BASE_URL = "https://greenkart-0vx4.onrender.com";
+
+const normalizeApiBaseUrl = (rawValue) => {
+  if (!rawValue || typeof rawValue !== "string") {
+    return DEFAULT_API_BASE_URL;
+  }
+
+  let cleaned = rawValue.trim().replace(/^["']+|["']+$/g, "");
+
+  // Handle accidental markdown link format like [url](url)
+  const markdownMatch = cleaned.match(/^\[[^\]]*\]\(([^)]+)\)$/);
+  if (markdownMatch?.[1]) {
+    cleaned = markdownMatch[1].trim();
+  }
+
+  // Extract first http(s) URL if extra text/domain got prepended
+  const urlMatch = cleaned.match(/https?:\/\/[^\s"'<>]+/i);
+  if (urlMatch?.[0]) {
+    cleaned = urlMatch[0];
+  } else if (/^[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(cleaned)) {
+    cleaned = `https://${cleaned}`;
+  } else {
+    return DEFAULT_API_BASE_URL;
+  }
+
+  cleaned = cleaned.replace(/\/+$/, "");
+  if (typeof window !== "undefined" && cleaned === window.location.origin) {
+    return DEFAULT_API_BASE_URL;
+  }
+
+  return cleaned || DEFAULT_API_BASE_URL;
+};
+
+const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
 
 const AUTH_ENDPOINTS = {
   login: `${API_BASE_URL}/api/auth/login`,
@@ -110,7 +141,8 @@ const AuthPage = () => {
         localStorage.setItem("user", JSON.stringify(user));
       }
 
-      const displayName = user?.fullName || user?.name || trimmedName || trimmedEmail;
+      const displayName =
+        user?.fullName || user?.name || trimmedName || trimmedEmail;
       setStatusMessage(
         isLogin
           ? `Welcome back, ${displayName}!`
@@ -176,7 +208,9 @@ const AuthPage = () => {
         </div>
 
         {error && <div className="auth-alert error">{error}</div>}
-        {statusMessage && <div className="auth-alert success">{statusMessage}</div>}
+        {statusMessage && (
+          <div className="auth-alert success">{statusMessage}</div>
+        )}
 
         <form onSubmit={handleSubmit} className="auth-form">
           {!isLogin && (
@@ -235,13 +269,23 @@ const AuthPage = () => {
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  >
                     <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
                     <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
                     <line x1="1" y1="1" x2="23" y2="23" />
                   </svg>
                 ) : (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  >
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
