@@ -1,0 +1,334 @@
+/* =========================================================
+   StatsBar.css — Premium dark-green glass stats band
+   Class names SAME as StatsBar JSX (JSX change nahi chahiye)
+   ========================================================= */
+
+:root {
+  --sb-green: #0c831f;
+  --sb-deep: #053d11;
+  --sb-yellow: #f8cb46;
+  --sb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sbGlow {
+  from { transform: translate3d(-16px, 0, 0) scale(1); }
+  to   { transform: translate3d(18px, 12px, 0) scale(1.08); }
+}
+
+@keyframes sbFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes sbDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+@keyframes sbReveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sbShine {
+  0%   { transform: translateX(-130%) skewX(-20deg); }
+  60%, 100% { transform: translateX(340%) skewX(-20deg); }
+}
+
+/* ---------- Section ---------- */
+.stats-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: 64px 0 70px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--sb-deep) 0%, #0a6e1a 55%, var(--sb-green) 100%);
+}
+
+/* yellow + light glow blobs */
+.stats-section::before {
+  content: "";
+  position: absolute;
+  inset: -60px -40px;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(420px 260px at 10% 10%, rgba(248, 203, 70, 0.4), transparent 70%),
+    radial-gradient(480px 300px at 92% 95%, rgba(163, 230, 53, 0.3), transparent 70%),
+    radial-gradient(360px 220px at 55% 50%, rgba(255, 255, 255, 0.08), transparent 70%);
+  animation: sbGlow 12s ease-in-out infinite alternate;
+}
+
+/* dot pattern */
+.stats-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+}
+
+.stats-section__inner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* ---------- Header ---------- */
+.stats-section__header {
+  max-width: 620px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.stats-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+  padding: 5px 13px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3b2f00;
+  background: var(--sb-yellow);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(248, 203, 70, 0.35);
+}
+
+.stats-section__eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sb-deep);
+  animation: sbDot 1.5s ease-in-out infinite;
+}
+
+.stats-section__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.stats-section__subtitle {
+  margin: 0;
+  font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1.02rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Grid ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ---------- Glass card ---------- */
+.stats-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 18px 24px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 20px 40px rgba(2, 30, 8, 0.25);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  transition:
+    transform 0.35s var(--sb-ease),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+/* shine sweep */
+.stats-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 30%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: sbShine 6s ease-in-out infinite;
+}
+
+.stats-card:nth-child(2)::after { animation-delay: 1.2s; }
+.stats-card:nth-child(3)::after { animation-delay: 2.4s; }
+.stats-card:nth-child(4)::after { animation-delay: 3.6s; }
+
+/* icon bubble (lucide-react SVG) */
+.stats-card__icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sb-yellow);
+  background: radial-gradient(circle, rgba(248, 203, 70, 0.28) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 8px 18px rgba(2, 30, 8, 0.2);
+  animation: sbFloat 4s ease-in-out infinite;
+}
+
+.stats-card__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.stats-card:nth-child(2) .stats-card__icon { animation-delay: 0.5s; }
+.stats-card:nth-child(3) .stats-card__icon { animation-delay: 1s; }
+.stats-card:nth-child(4) .stats-card__icon { animation-delay: 1.5s; }
+
+.stats-card__number {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+.stats-card__number span {
+  margin-left: 3px;
+  font-size: 0.62em;
+  font-weight: 800;
+  color: var(--sb-yellow);
+}
+
+.stats-card__label {
+  margin-top: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.stats-card__subtext {
+  margin: 6px 0 0;
+  max-width: 220px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Scroll reveal (modern browsers; baaki me cards normal dikhte hain) ---------- */
+@supports (animation-timeline: view()) {
+  .stats-section__header,
+  .stats-card {
+    animation: sbReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+
+  .stats-card:nth-child(2) { animation-range: entry 6% entry 51%; }
+  .stats-card:nth-child(3) { animation-range: entry 12% entry 57%; }
+  .stats-card:nth-child(4) { animation-range: entry 18% entry 63%; }
+}
+
+/* ---------- Hover (sirf real hover devices) ---------- */
+@media (hover: hover) {
+  .stats-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(248, 203, 70, 0.7);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.3) inset,
+      0 28px 50px rgba(2, 30, 8, 0.35),
+      0 0 0 4px rgba(248, 203, 70, 0.12);
+  }
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-section {
+    padding: 48px 0 52px;
+  }
+
+  .stats-section__inner {
+    padding: 0 12px;
+  }
+
+  .stats-section__header {
+    margin-bottom: 26px;
+  }
+
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .stats-card {
+    padding: 20px 12px 18px;
+    border-radius: 20px;
+  }
+
+  .stats-card__icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+  }
+
+  .stats-card__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .stats-card__label {
+    margin-top: 8px;
+    font-size: 0.88rem;
+  }
+
+  .stats-card__subtext {
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stats-section::before,
+  .stats-section__eyebrow::before,
+  .stats-section__header,
+  .stats-card,
+  .stats-card__icon,
+  .stats-card::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

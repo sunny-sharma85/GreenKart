@@ -1,0 +1,278 @@
+/* =========================================================
+   CategoryFilter.css — Blinkit-style premium category pills
+   Class names SAME as CategoryFilter JSX (JSX change nahi chahiye)
+   ========================================================= */
+
+:root {
+  --cf-green: #0c831f;
+  --cf-green-dark: #096b19;
+  --cf-yellow: #f8cb46;
+  --cf-ink: #1c1c1c;
+  --cf-muted: #6b7280;
+  --cf-line: #e8ebef;
+  --cf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cfUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cfPop {
+  0%   { transform: scale(0.9); }
+  55%  { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cfShine {
+  0%   { transform: translateX(-130%) skewX(-20deg); }
+  60%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+
+@keyframes cfDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* ---------- Section ---------- */
+.category-filter {
+  position: relative;
+  width: 100%;
+  padding: 30px 0 8px;
+  /* Hero ke neeche + ProductsGrid ke upar seamless blend */
+  background: linear-gradient(180deg, #fff6d1 0%, #fff6d1 100%);
+}
+
+.category-filter__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Header ---------- */
+.category-filter__header {
+  animation: cfUp 0.5s var(--cf-ease) both;
+}
+
+.category-filter__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cf-green);
+  background: #ffffff;
+  border: 1px solid #c9eed3;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(12, 131, 31, 0.08);
+}
+
+.category-filter__eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cf-green);
+  animation: cfDot 1.5s ease-in-out infinite;
+}
+
+.category-filter__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--cf-ink);
+}
+
+/* ---------- Pills ---------- */
+.category-filter__buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  animation: cfUp 0.55s 0.08s var(--cf-ease) both;
+}
+
+.category-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px 0 16px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #374151;
+  background: #ffffff;
+  border: 1.5px solid var(--cf-line);
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.25s var(--cf-ease),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+/* icon bubble (lucide-react SVG) */
+.category-btn__icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cf-green);
+  background: #ecf8ef;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.3s var(--cf-ease);
+}
+
+.category-btn__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.category-btn:active {
+  transform: scale(0.95);
+}
+
+/* active pill */
+.category-btn.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0e9424 0%, var(--cf-green) 100%);
+  border-color: var(--cf-green);
+  box-shadow: 0 10px 22px rgba(12, 131, 31, 0.32);
+  animation: cfPop 0.35s var(--cf-ease);
+}
+
+.category-btn.is-active .category-btn__icon {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.category-btn.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: cfShine 3.4s ease-in-out infinite;
+}
+
+.category-btn:focus-visible {
+  outline: 2px solid var(--cf-green);
+  outline-offset: 3px;
+}
+
+/* ---------- Hover (sirf real hover devices) ---------- */
+@media (hover: hover) {
+  .category-btn:not(.is-active):hover {
+    color: var(--cf-green);
+    background: #f0fdf4;
+    border-color: #86efac;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(12, 131, 31, 0.14);
+  }
+
+  .category-btn:not(.is-active):hover .category-btn__icon {
+    background: #ffffff;
+    transform: rotate(-12deg) scale(1.12);
+  }
+
+  .category-btn.is-active:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(12, 131, 31, 0.4);
+  }
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 820px) {
+  .category-filter {
+    padding-top: 24px;
+  }
+
+  .category-filter__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  /* pills ek horizontal scroll row ban jaate hain */
+  .category-filter__buttons {
+    width: calc(100% + 36px);
+    margin: 0 -18px;
+    padding: 4px 18px 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 18px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .category-filter__buttons::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-btn {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .category-filter__inner {
+    padding: 0 12px;
+  }
+
+  .category-filter__buttons {
+    width: calc(100% + 24px);
+    margin: 0 -12px;
+    padding: 4px 12px 10px;
+    scroll-padding: 0 12px;
+  }
+
+  .category-btn {
+    height: 42px;
+    padding: 0 18px 0 12px;
+    font-size: 0.86rem;
+  }
+
+  .category-btn__icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .category-filter__header,
+  .category-filter__buttons,
+  .category-filter__eyebrow::before,
+  .category-btn,
+  .category-btn__icon,
+  .category-btn.is-active,
+  .category-btn.is-active::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
