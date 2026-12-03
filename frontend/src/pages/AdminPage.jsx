@@ -4,7 +4,7 @@ import axios from "axios";
 import gsap from "gsap";
 import "../styles/AdminPage.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
 const CATEGORIES = ["Grocery", "Electronics", "Clothes"];
 const STATUS_OPTIONS = ["Confirmed", "Out for Delivery", "Delivered"];
 

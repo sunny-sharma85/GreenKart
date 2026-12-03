@@ -5,8 +5,11 @@ import axios from "axios";
 import { openCart, resetCartSession } from "../redux/slices/cartSlice";
 import "../styles/ProfilePage.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
 const AUTH_API_URL = `${API_BASE_URL}/api/auth`;
+
+const isHtmlString = (val) =>
+  typeof val === "string" && /^\s*<!doctype html|<html/i.test(val);
 
 const ProfilePage = () => {
   const navigate = useNavigate();
@@ -57,6 +60,9 @@ const ProfilePage = () => {
 
       try {
         const { data } = await axios.get(`${AUTH_API_URL}/me`, authHeaders);
+        if (isHtmlString(data)) {
+          throw new Error("Profile API returned HTML instead of JSON.");
+        }
         const currentUser = data.user || data;
         setUser(currentUser);
         setFullNameInput(currentUser?.fullName || "");
@@ -71,6 +77,7 @@ const ProfilePage = () => {
         }
         setError(
           err.response?.data?.message ||
+            err.message ||
             "Profile Cant be Shown."
         );
       } finally {
@@ -79,38 +86,46 @@ const ProfilePage = () => {
     };
 
     const fetchMyOrders = async () => {
-  setOrdersLoading(true);
-  setOrdersError("");
+      setOrdersLoading(true);
+      setOrdersError("");
 
-  try {
-    const { data } = await axios.get(`${API_BASE_URL}/api/orders/my`, authHeaders);
-    console.log("MY ORDERS RESPONSE:", data);
+      try {
+        const { data } = await axios.get(`${API_BASE_URL}/api/orders/my`, authHeaders);
+        if (isHtmlString(data)) {
+          throw new Error("Orders API returned HTML instead of JSON.");
+        }
 
-    const list = Array.isArray(data)
-      ? data
-      : Array.isArray(data?.orders)
-      ? data.orders
-      : Array.isArray(data?.data)
-      ? data.data
-      : [];
+        const list = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.orders)
+          ? data.orders
+          : Array.isArray(data?.data)
+          ? data.data
+          : [];
 
-    setOrders(list);
-  } catch (err) {
-    console.error("MY ORDERS ERROR:", err.response?.status, err.response?.data || err.message);
-    if (err.response?.status === 401) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      dispatch(resetCartSession());
-      navigate("/login");
-      return;
-    }
-    setOrdersError(
-      err.response?.data?.message || "Orders Doesnt Load."
-    );
-  } finally {
-    setOrdersLoading(false);
-  }
-};
+        setOrders(list);
+      } catch (err) {
+        console.error(
+          "MY ORDERS ERROR:",
+          err.response?.status,
+          err.response?.data || err.message
+        );
+        if (err.response?.status === 401) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          dispatch(resetCartSession());
+          navigate("/login");
+          return;
+        }
+        setOrdersError(
+          err.response?.data?.message ||
+            err.message ||
+            "Orders Doesnt Load."
+        );
+      } finally {
+        setOrdersLoading(false);
+      }
+    };
 
     fetchProfile();
     fetchMyOrders();
@@ -195,7 +210,6 @@ const ProfilePage = () => {
   return (
     <main className="profile-page">
       <div className="profile-shell">
-        {/* Top Bar */}
         <header className="profile-topbar">
           <Link to="/" className="profile-brand">
             GreenKart<span>.</span>
@@ -217,13 +231,11 @@ const ProfilePage = () => {
           </div>
         </header>
 
-        {/* Alerts */}
         {error && <div className="profile-alert error">{error}</div>}
         {statusMessage && (
           <div className="profile-alert success">{statusMessage}</div>
         )}
 
-        {/* Main Profile Card */}
         <section className="profile-card">
           <div className="profile-hero">
             <div className="profile-avatar" aria-hidden="true">
@@ -306,7 +318,6 @@ const ProfilePage = () => {
           )}
         </section>
 
-        {/* My Orders & Live Status */}
         <section className="profile-card" style={{ marginTop: "20px" }}>
           <div
             style={{
@@ -441,7 +452,6 @@ const ProfilePage = () => {
           )}
         </section>
 
-        {/* Quick Navigation Section */}
         <section className="profile-shortcuts">
           <Link to="/" className="shortcut-card">
             <strong>Continue Shopping</strong>

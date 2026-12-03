@@ -4,7 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import "../styles/CheckoutPage.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
 
 const CheckoutPage = ({ clearCartAction, onOrderPlaced }) => {
   const items = useSelector((state) => state.cart?.items || []);
@@ -135,7 +135,7 @@ const CheckoutPage = ({ clearCartAction, onOrderPlaced }) => {
 
   const triggerRazorpay = async () => {
     const keyId = import.meta.env.VITE_RAZORPAY_KEY_ID;
-    const apiUrl = import.meta.env.VITE_API_URL || "";
+    const apiUrl = API_BASE_URL;
 
     if (!window.Razorpay || !keyId) {
       setErrorMsg("Razorpay key is not set");

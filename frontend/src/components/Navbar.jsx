@@ -6,7 +6,7 @@ import { Search, User, ShoppingCart, Menu, X } from "lucide-react";
 import { openCart } from "../redux/slices/cartSlice";
 import "../styles/Navbar.css";
 
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
 
 const Navbar = ({
   searchQuery = "",
@@ -106,14 +106,16 @@ const Navbar = ({
     setMenuOpen(false);
     navigate("/login");
   };
-const handleNavClick = (link, e) => {
-  e.preventDefault();
-  setMenuOpen(false);
-  onSelectCategory(link.category);
-  if (location.pathname !== "/") {
-    navigate("/");
-  }
-};
+
+  const handleNavClick = (link, e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    onSelectCategory(link.category);
+    if (location.pathname !== "/") {
+      navigate("/");
+    }
+  };
+
   const handleSearchChange = (e) => {
     const value = e.target.value;
     setSearchQuery(value);
