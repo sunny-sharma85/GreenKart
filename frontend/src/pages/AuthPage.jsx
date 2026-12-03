@@ -12,13 +12,11 @@ const normalizeApiBaseUrl = (rawValue) => {
 
   let cleaned = rawValue.trim().replace(/^["']+|["']+$/g, "");
 
-  // Handle accidental markdown link format like [url](url)
   const markdownMatch = cleaned.match(/^\[[^\]]*\]\(([^)]+)\)$/);
   if (markdownMatch?.[1]) {
     cleaned = markdownMatch[1].trim();
   }
 
-  // Extract first http(s) URL if extra text/domain got prepended
   const urlMatch = cleaned.match(/https?:\/\/[^\s"'<>]+/i);
   if (urlMatch?.[0]) {
     cleaned = urlMatch[0];
@@ -110,9 +108,9 @@ const AuthPage = () => {
           }
         : {
             fullName: trimmedName,
-            name: trimmedName,
             email: trimmedEmail,
             password: formData.password,
+            confirmPassword: formData.confirmPassword,
           };
 
       const { data } = await axios.post(endpoint, payload);
