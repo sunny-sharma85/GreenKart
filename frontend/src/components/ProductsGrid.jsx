@@ -15,10 +15,11 @@ import "../styles/ProductsGrid.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const ITEMS_PER_PAGE = 20;
-const API_BASE_URL = (import.meta.env.VITE_API_URL && !import.meta.env.VITE_API_URL.includes("example.com"))
-  ? import.meta.env.VITE_API_URL.replace(/\/+$/, "")
+const envUrl = (import.meta.env.VITE_API_URL || "").trim();
+const cleanedUrl = envUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+const API_BASE_URL = cleanedUrl
+  ? `https://${cleanedUrl}`
   : "https://greenkart-0vx4.onrender.com";
-const FALLBACK_IMG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
