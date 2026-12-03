@@ -12,14 +12,7 @@ import {
 import "../styles/ProductsGrid.css";
 
 const ITEMS_PER_PAGE = 20;
-const envUrl = (import.meta.env.VITE_API_URL || "").trim();
-const cleanedUrl = envUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
-const API_BASE_URL =
-  cleanedUrl &&
-  !cleanedUrl.includes("example.com") &&
-  !cleanedUrl.includes("vercel.app")
-    ? `https://${cleanedUrl}`
-    : "https://greenkart-0vx4.onrender.com";
+const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
 
 const FALLBACK_IMG =
   "data:image/svg+xml;utf8," +
