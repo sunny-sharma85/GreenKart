@@ -3,7 +3,15 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/AuthPage.css";
 
-const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "https://greenkart-0vx4.onrender.com"
+).replace(/\/+$/, "");
+
+const AUTH_ENDPOINTS = {
+  login: `${API_BASE_URL}/api/auth/login`,
+  register: `${API_BASE_URL}/api/auth/register`,
+  me: `${API_BASE_URL}/api/auth/me`,
+};
 
 const AuthPage = () => {
   const navigate = useNavigate();
@@ -47,21 +55,6 @@ const AuthPage = () => {
     }
   };
 
-  const postWithRouteFallback = async (paths, payload) => {
-    let lastError;
-    for (const path of paths) {
-      try {
-        return await axios.post(`${API_BASE_URL}${path}`, payload);
-      } catch (err) {
-        lastError = err;
-        if (err?.response?.status !== 404) {
-          throw err;
-        }
-      }
-    }
-    throw lastError;
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -75,22 +68,23 @@ const AuthPage = () => {
     setLoading(true);
 
     try {
+      const trimmedName = formData.fullName.trim();
+      const trimmedEmail = formData.email.trim();
+
+      const endpoint = isLogin ? AUTH_ENDPOINTS.login : AUTH_ENDPOINTS.register;
       const payload = isLogin
         ? {
-            email: formData.email.trim(),
+            email: trimmedEmail,
             password: formData.password,
           }
         : {
-            fullName: formData.fullName.trim(),
-            email: formData.email.trim(),
+            fullName: trimmedName,
+            name: trimmedName,
+            email: trimmedEmail,
             password: formData.password,
           };
 
-      const candidatePaths = isLogin
-        ? ["/login", "/api/login", "/api/auth/login", "/api/users/login"]
-        : ["/register", "/api/register", "/api/auth/register", "/api/users/register"];
-
-      const { data } = await postWithRouteFallback(candidatePaths, payload);
+      const { data } = await axios.post(endpoint, payload);
 
       const token = data.token || data.accessToken || data.data?.token;
       let user = data.user || data.data?.user || null;
@@ -100,18 +94,15 @@ const AuthPage = () => {
       }
 
       if (!user && token) {
-        for (const mePath of ["/me", "/api/me", "/api/auth/me"]) {
-          try {
-            const { data: meData } = await axios.get(`${API_BASE_URL}${mePath}`, {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            });
-            user = meData.user || meData;
-            break;
-          } catch (meErr) {
-            if (meErr?.response?.status !== 404) break;
-          }
+        try {
+          const { data: meData } = await axios.get(AUTH_ENDPOINTS.me, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+          user = meData.user || meData.data?.user || meData;
+        } catch {
+          // Optional profile fetch; ignore if /me is not implemented
         }
       }
 
@@ -119,10 +110,11 @@ const AuthPage = () => {
         localStorage.setItem("user", JSON.stringify(user));
       }
 
+      const displayName = user?.fullName || user?.name || trimmedName || trimmedEmail;
       setStatusMessage(
         isLogin
-          ? `Welcome back, ${user?.fullName || formData.email}!`
-          : `Account created for ${user?.fullName || formData.fullName}!`
+          ? `Welcome back, ${displayName}!`
+          : `Account created for ${displayName}!`
       );
 
       setTimeout(() => {
@@ -132,6 +124,7 @@ const AuthPage = () => {
       if (err.response) {
         setError(
           err.response.data?.message ||
+            err.response.data?.error ||
             `Authentication failed (${err.response.status}). Please try again.`
         );
       } else {
