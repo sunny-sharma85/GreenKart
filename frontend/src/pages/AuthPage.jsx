@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/AuthPage.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
+
 const AuthPage = () => {
   const navigate = useNavigate();
 
@@ -46,6 +47,21 @@ const AuthPage = () => {
     }
   };
 
+  const postWithRouteFallback = async (paths, payload) => {
+    let lastError;
+    for (const path of paths) {
+      try {
+        return await axios.post(`${API_BASE_URL}${path}`, payload);
+      } catch (err) {
+        lastError = err;
+        if (err?.response?.status !== 404) {
+          throw err;
+        }
+      }
+    }
+    throw lastError;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -59,7 +75,6 @@ const AuthPage = () => {
     setLoading(true);
 
     try {
-      const endpoint = isLogin ? `${API_BASE_URL}/login` : `${API_BASE_URL}/register`;
       const payload = isLogin
         ? {
             email: formData.email.trim(),
@@ -71,9 +86,13 @@ const AuthPage = () => {
             password: formData.password,
           };
 
-      const { data } = await axios.post(endpoint, payload);
+      const candidatePaths = isLogin
+        ? ["/login", "/api/login", "/api/auth/login", "/api/users/login"]
+        : ["/register", "/api/register", "/api/auth/register", "/api/users/register"];
 
-      const token = data.token || data.accessToken;
+      const { data } = await postWithRouteFallback(candidatePaths, payload);
+
+      const token = data.token || data.accessToken || data.data?.token;
       let user = data.user || data.data?.user || null;
 
       if (token) {
@@ -81,12 +100,19 @@ const AuthPage = () => {
       }
 
       if (!user && token) {
-        const { data: meData } = await axios.get(`${API_BASE_URL}/me`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-        user = meData.user || meData;
+        for (const mePath of ["/me", "/api/me", "/api/auth/me"]) {
+          try {
+            const { data: meData } = await axios.get(`${API_BASE_URL}${mePath}`, {
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+            });
+            user = meData.user || meData;
+            break;
+          } catch (meErr) {
+            if (meErr?.response?.status !== 404) break;
+          }
+        }
       }
 
       if (user) {
@@ -104,9 +130,14 @@ const AuthPage = () => {
       }, 500);
     } catch (err) {
       if (err.response) {
-        setError(err.response.data?.message || "Authentication failed. Please try again.");
+        setError(
+          err.response.data?.message ||
+            `Authentication failed (${err.response.status}). Please try again.`
+        );
       } else {
-        setError("Server se connect nahi ho pa raha. Check karo backend chal raha hai ya nahi.");
+        setError(
+          "Server se connect nahi ho pa raha. Render wake-up ya CORS check karo."
+        );
       }
     } finally {
       setLoading(false);
@@ -116,7 +147,6 @@ const AuthPage = () => {
   return (
     <main className="auth-page">
       <div className="auth-card">
-        {/* Brand Logo */}
         <div className="auth-header">
           <Link to="/" className="auth-logo">
             GreenKart<span>.</span>
@@ -131,7 +161,6 @@ const AuthPage = () => {
           </p>
         </div>
 
-        {/* Login / Register Switch Tabs */}
         <div className="auth-tabs" role="tablist">
           <button
             type="button"
@@ -153,11 +182,9 @@ const AuthPage = () => {
           </button>
         </div>
 
-        {/* Error / Success Alerts */}
         {error && <div className="auth-alert error">{error}</div>}
         {statusMessage && <div className="auth-alert success">{statusMessage}</div>}
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="auth-form">
           {!isLogin && (
             <div className="auth-group">
@@ -257,7 +284,6 @@ const AuthPage = () => {
           </button>
         </form>
 
-        {/* Footer Switch */}
         <p className="auth-footer-text">
           {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
           <button
