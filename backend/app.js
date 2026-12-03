@@ -10,7 +10,7 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://greenkart-six.vercel.app/"
+  "https://greenkart-six.vercel.app"
 ];
 
 app.use(cors({
@@ -23,7 +23,7 @@ app.use(cors({
   },
   credentials: true
 }));
-app.use(morgan("dev"))
+app.use(morgan("dev")) 
 app.use(express.json());
 
 app.use("/api/products",productroute)
