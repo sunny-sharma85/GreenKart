@@ -17,9 +17,12 @@ gsap.registerPlugin(ScrollTrigger);
 const ITEMS_PER_PAGE = 20;
 const envUrl = (import.meta.env.VITE_API_URL || "").trim();
 const cleanedUrl = envUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
-const API_BASE_URL = cleanedUrl
-  ? `https://${cleanedUrl}`
-  : "https://green-kart-tawny.vercel.app";
+const API_BASE_URL =
+  cleanedUrl && !cleanedUrl.includes("example.com") && !cleanedUrl.includes("vercel.app")
+    ? `https://${cleanedUrl}`
+    : "https://greenkart-0vx4.onrender.com";
+
+const FALLBACK_IMG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
@@ -76,8 +79,9 @@ const ProductGrid = ({
       } catch (err) {
         if (!isActive) return;
         setFetchError(
-          err.response?.data?.message ||
-            "Backend se products load nahi ho paaye."
+          err?.response?.data?.message ||
+            err?.message ||
+            "Failed to load products"
         );
       } finally {
         if (isActive) setLoading(false);
@@ -93,7 +97,8 @@ const ProductGrid = ({
 
   const products = hasPropProducts ? propProducts : fetchedProducts;
   const normalizedQuery = searchQuery.trim().toLowerCase();
-const filteredProducts = products.filter((item) => {
+
+  const filteredProducts = products.filter((item) => {
     const itemCat = String(item?.category || "").trim().toLowerCase();
     const activeCat = String(selectedCategory || "All").trim().toLowerCase();
 
@@ -112,6 +117,7 @@ const filteredProducts = products.filter((item) => {
 
     return matchesCategory && matchesSearch;
   });
+
   useEffect(() => {
     setCurrentPage(1);
   }, [selectedCategory, searchQuery]);
