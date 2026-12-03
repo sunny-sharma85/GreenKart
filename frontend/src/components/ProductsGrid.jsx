@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Zap, Star, Check, Minus, Plus } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   addToCart,
   incrementQty,
@@ -12,13 +11,13 @@ import {
 } from "../redux/slices/cartSlice";
 import "../styles/ProductsGrid.css";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const ITEMS_PER_PAGE = 20;
 const envUrl = (import.meta.env.VITE_API_URL || "").trim();
 const cleanedUrl = envUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 const API_BASE_URL =
-  cleanedUrl && !cleanedUrl.includes("example.com") && !cleanedUrl.includes("vercel.app")
+  cleanedUrl &&
+  !cleanedUrl.includes("example.com") &&
+  !cleanedUrl.includes("vercel.app")
     ? `https://${cleanedUrl}`
     : "https://greenkart-0vx4.onrender.com";
 
@@ -37,22 +36,23 @@ const ProductGrid = ({
   searchQuery = "",
   onAddToCart,
 }) => {
-  const hasPropProducts = Array.isArray(propProducts);
+  const hasNonEmptyPropProducts =
+    Array.isArray(propProducts) && propProducts.length > 0;
+
   const [fetchedProducts, setFetchedProducts] = useState([]);
-  const [loading, setLoading] = useState(!hasPropProducts);
+  const [loading, setLoading] = useState(!hasNonEmptyPropProducts);
   const [fetchError, setFetchError] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [addedId, setAddedId] = useState(null);
   const [authNotice, setAuthNotice] = useState("");
   const gridRef = useRef(null);
-  const isFirstMount = useRef(true);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart.items);
 
   useEffect(() => {
-    if (hasPropProducts) {
+    if (hasNonEmptyPropProducts) {
       setLoading(false);
       setFetchError("");
       return;
@@ -93,9 +93,9 @@ const ProductGrid = ({
     return () => {
       isActive = false;
     };
-  }, [hasPropProducts]);
+  }, [hasNonEmptyPropProducts]);
 
-  const products = hasPropProducts ? propProducts : fetchedProducts;
+  const products = hasNonEmptyPropProducts ? propProducts : fetchedProducts;
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredProducts = products.filter((item) => {
@@ -154,49 +154,22 @@ const ProductGrid = ({
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const fromVars = {
-        opacity: 0,
-        y: 18,
-        scale: 0.98,
-      };
-
-      const toVars = {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.48,
-        ease: "power3.out",
-        stagger: {
-          amount: 0.32,
-          from: "start",
-        },
-        clearProps: "transform,opacity",
-      };
-
-      if (isFirstMount.current) {
-        isFirstMount.current = false;
-        gsap.fromTo(".product-card", fromVars, {
-          ...toVars,
-          scrollTrigger: {
-            trigger: gridEl,
-            start: "top 95%",
-            once: true,
-          },
-        });
-      } else {
-        gsap.fromTo(".product-card", fromVars, toVars);
-      }
+      gsap.fromTo(
+        ".product-card",
+        { opacity: 0.15, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          ease: "power2.out",
+          stagger: 0.02,
+          clearProps: "transform,opacity",
+        }
+      );
     }, gridRef);
 
-    ScrollTrigger.refresh();
     return () => ctx.revert();
-  }, [
-    loading,
-    selectedCategory,
-    searchQuery,
-    safePage,
-    paginatedProducts.length,
-  ]);
+  }, [loading, selectedCategory, searchQuery, safePage, paginatedProducts.length]);
 
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
