@@ -19,7 +19,7 @@ const envUrl = (import.meta.env.VITE_API_URL || "").trim();
 const cleanedUrl = envUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 const API_BASE_URL = cleanedUrl
   ? `https://${cleanedUrl}`
-  : "https://greenkart-0vx4.onrender.com";
+  : "https://green-kart-tawny.vercel.app";
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
