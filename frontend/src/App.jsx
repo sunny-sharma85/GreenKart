@@ -20,6 +20,7 @@ import TermsPage from "./pages/Terms";
 import CheckoutPage from "./pages/CheckoutPage";
 import ProfilePage from "./pages/ProfilePage";
 import AdminPage from "./pages/AdminPage";
+import ScrollToTop from "./components/ScrollToTop";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("token");
@@ -58,7 +59,7 @@ const AppContent = () => {
         onSelectCategory={handleNavbarCategorySelect}
       />
       <CartDrawer />
-
+<ScrollToTop/>
       <Routes>
         <Route
           path="/"
