@@ -1,3 +1,45 @@
+:root {
+  --font-display: "Syne", sans-serif;
+  --font-body: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Eye-catching headings, brand & pills */
+h1,
+.admin-title,
+.profile-brand,
+.admin-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+h2,
+h3,
+.product-title,
+.stat-value,
+.order-total {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+.admin-tab,
+.filter-pill,
+.status-badge {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
 @keyframes homeSectionCascade {
   from {
     opacity: 0;
