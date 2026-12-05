@@ -40,46 +40,42 @@ button,
   font-weight: 600;
 }
 
-@keyframes homeSectionCascade {
+@keyframes portfolioDriftIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 14px, 0) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .home-main {
+  --pf-ease: cubic-bezier(0.19, 1, 0.22, 1);
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
 }
 
 .home-main > *:nth-child(1) {
-  will-change: transform, opacity;
-  animation: homeSectionCascade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  animation: portfolioDriftIn 0.7s var(--pf-ease) 0.04s both;
 }
 
 .home-main > *:nth-child(2) {
-  will-change: transform, opacity;
-  animation: homeSectionCascade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: portfolioDriftIn 0.7s var(--pf-ease) 0.14s both;
 }
 
 .home-main > *:nth-child(3) {
-  will-change: transform, opacity;
-  animation: homeSectionCascade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  animation: portfolioDriftIn 0.75s var(--pf-ease) 0.24s both;
 }
 
 .home-main > *:nth-child(4) {
-  will-change: transform, opacity;
-  animation: homeSectionCascade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+  animation: portfolioDriftIn 0.75s var(--pf-ease) 0.32s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-main > * {
     animation: none !important;
-    will-change: auto !important;
   }
 }
