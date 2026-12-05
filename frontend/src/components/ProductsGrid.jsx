@@ -174,12 +174,12 @@ const ProductGrid = ({
     const token = localStorage.getItem("token");
 
     if (!token) {
-      setAuthNotice("pehle login kro");
+      setAuthNotice("Please Login Before Adding Anything To Cart");
       setTimeout(() => {
         navigate("/login", {
           state: { message: "pehle login kro" },
         });
-      }, 600);
+      }, 1000);
       return;
     }
 
