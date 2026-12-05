@@ -14,9 +14,37 @@
   --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@keyframes navBarIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes navDrawerIn {
-  from { opacity: 0; transform: translateY(-10px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scaleY(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes navLinkStagger {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes navCartWiggle {
@@ -43,6 +71,8 @@
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid var(--nav-line);
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  will-change: transform, opacity;
+  animation: navBarIn 0.45s var(--nav-ease) both;
 }
 
 /* thin yellow → green accent line on top */
@@ -64,6 +94,7 @@
   display: flex;
   align-items: center;
   gap: 22px;
+  transition: height 0.25s var(--nav-ease), padding 0.25s var(--nav-ease);
 }
 
 /* ---------- Brand ---------- */
@@ -76,7 +107,7 @@
   text-decoration: none;
   line-height: 1;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.2s var(--nav-ease);
+  transition: transform 0.22s var(--nav-ease);
 }
 
 .brand-logo span {
@@ -107,7 +138,7 @@
   color: #374151;
   text-decoration: none;
   border-radius: 10px;
-  transition: color 0.18s ease, background-color 0.18s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--nav-ease);
 }
 
 .nav-link::after {
@@ -148,9 +179,10 @@
   border: 1.5px solid transparent;
   border-radius: 12px;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.25s ease;
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.25s ease,
+    transform 0.22s var(--nav-ease);
 }
 
 .search-box .icon-svg {
@@ -158,7 +190,7 @@
   height: 18px;
   flex-shrink: 0;
   color: var(--nav-muted);
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.22s var(--nav-ease);
 }
 
 .search-box input {
@@ -187,6 +219,7 @@
 
 .search-box:focus-within .icon-svg {
   color: var(--nav-green);
+  transform: scale(1.06);
 }
 
 /* ---------- Account icon button ---------- */
@@ -205,10 +238,11 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color 0.18s ease,
-    border-color 0.18s ease,
-    background-color 0.18s ease,
-    transform 0.15s ease;
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s var(--nav-ease),
+    box-shadow 0.2s ease;
 }
 
 .icon-btn:active {
@@ -241,8 +275,8 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    transform 0.18s var(--nav-ease),
-    box-shadow 0.18s ease;
+    transform 0.2s var(--nav-ease),
+    box-shadow 0.22s ease;
 }
 
 .cart-btn .icon-svg {
@@ -285,7 +319,10 @@
   border-radius: 12px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.18s ease, transform 0.15s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s var(--nav-ease);
 }
 
 .mobile-menu-btn:active {
@@ -298,18 +335,21 @@
   top: 100%;
   left: 0;
   right: 0;
+  transform-origin: top center;
+  will-change: transform, opacity;
   max-height: calc(100vh - var(--nav-h));
   max-height: calc(100dvh - var(--nav-h));
   overflow-y: auto;
   padding: 14px 16px 20px;
   background: #ffffff;
   border-bottom: 1px solid var(--nav-line);
-  box-shadow: 0 18px 30px rgba(15, 23, 42, 0.12);
-  animation: navDrawerIn 0.22s var(--nav-ease);
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+  animation: navDrawerIn 0.28s var(--nav-ease) both;
 }
 
 .mobile-search {
   margin-bottom: 12px;
+  animation: navLinkStagger 0.28s 0.04s var(--nav-ease) both;
 }
 
 .mobile-search input {
@@ -352,12 +392,24 @@
   border-radius: 12px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  animation: navLinkStagger 0.3s var(--nav-ease) both;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.2s var(--nav-ease);
 }
+
+.mobile-nav-link:nth-child(1) { animation-delay: 0.05s; }
+.mobile-nav-link:nth-child(2) { animation-delay: 0.09s; }
+.mobile-nav-link:nth-child(3) { animation-delay: 0.13s; }
+.mobile-nav-link:nth-child(4) { animation-delay: 0.17s; }
+.mobile-nav-link:nth-child(5) { animation-delay: 0.21s; }
+.mobile-nav-link:nth-child(n + 6) { animation-delay: 0.24s; }
 
 .mobile-nav-link:active {
   background-color: #e8f7ec;
   color: var(--nav-green);
+  transform: translateX(3px);
 }
 
 /* ---------- Focus (keyboard) ---------- */
@@ -380,6 +432,7 @@
   .nav-link:hover {
     color: var(--nav-green);
     background-color: #f0fdf4;
+    transform: translateY(-1px);
   }
 
   .nav-link:hover::after {
@@ -394,6 +447,8 @@
     color: var(--nav-green);
     border-color: #86efac;
     background-color: #f0fdf4;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(12, 131, 31, 0.12);
   }
 
   .cart-btn:hover .icon-svg {
@@ -407,11 +462,13 @@
 
   .mobile-menu-btn:hover {
     background-color: #f3f4f6;
+    border-color: #d1d5db;
   }
 
   .mobile-nav-link:hover {
     background-color: #f0fdf4;
     color: var(--nav-green);
+    transform: translateX(4px);
   }
 }
 
@@ -508,6 +565,7 @@
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .navbar,
   .brand-logo,
   .brand-logo span,
   .nav-link,
@@ -517,6 +575,7 @@
   .cart-btn,
   .cart-badge,
   .mobile-drawer,
+  .mobile-search,
   .mobile-menu-btn,
   .mobile-nav-link {
     animation: none !important;
@@ -529,7 +588,6 @@
    RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
    Upar ka design same hai, ye sirf overrides hain
    ========================================================= */
-/* width:100% + padding/border wale elements card/screen se bahar na nikle */
 .navbar,
 .navbar *,
 .navbar *::before,
@@ -589,6 +647,7 @@
     width: auto !important;
     max-height: calc(100dvh - var(--nav-h) - 24px);
     overflow-y: auto;
+    animation: navDrawerIn 0.24s var(--nav-ease) both;
   }
 }
 

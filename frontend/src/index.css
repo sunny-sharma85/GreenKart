@@ -1,41 +1,43 @@
-:root {
-  --font-display: "Syne", sans-serif;
-  --font-body: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+@keyframes homeSectionCascade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-body {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.98rem;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+.home-main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
-/* Eye-catching headings, brand & pills */
-h1,
-.admin-title,
-.profile-brand,
-.admin-brand {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+.home-main > *:nth-child(1) {
+  will-change: transform, opacity;
+  animation: homeSectionCascade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
-h2,
-h3,
-.product-title,
-.stat-value,
-.order-total {
-  font-family: var(--font-body);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+.home-main > *:nth-child(2) {
+  will-change: transform, opacity;
+  animation: homeSectionCascade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 
-button,
-.admin-tab,
-.filter-pill,
-.status-badge {
-  font-family: var(--font-body);
-  font-weight: 600;
+.home-main > *:nth-child(3) {
+  will-change: transform, opacity;
+  animation: homeSectionCascade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.home-main > *:nth-child(4) {
+  will-change: transform, opacity;
+  animation: homeSectionCascade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-main > * {
+    animation: none !important;
+    will-change: auto !important;
+  }
 }

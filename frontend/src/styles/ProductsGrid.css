@@ -18,16 +18,16 @@
 
 /* ---------- Keyframes ---------- */
 @keyframes bkBannerSlide {
-  from { opacity: 0; transform: translateY(-8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes bkShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-5px); }
-  40% { transform: translateX(5px); }
-  60% { transform: translateX(-3px); }
-  80% { transform: translateX(3px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 0, 0); }
+  40% { transform: translate3d(5px, 0, 0); }
+  60% { transform: translate3d(-3px, 0, 0); }
+  80% { transform: translate3d(3px, 0, 0); }
 }
 
 @keyframes bkPop {
@@ -51,12 +51,19 @@
   50% { opacity: 0.35; }
 }
 
+@keyframes bkCardIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.98); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
 /* ---------- Section ---------- */
 .product-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow-x: clip;
   width: 100%;
+  max-width: 100%;
   padding: 28px 0 72px;
   background:
     linear-gradient(180deg, #fff6d1 0%, #fffbeb 160px, #f7f8fa 380px, #f4f6f8 100%);
@@ -147,6 +154,7 @@
   gap: 12px;
   margin-bottom: 22px;
   flex-wrap: wrap;
+  animation: bkBannerSlide 0.45s var(--bk-ease) both;
 }
 
 .product-section__eyebrow {
@@ -235,11 +243,19 @@
   box-shadow:
     0 2px 6px rgba(15, 23, 42, 0.04),
     0 10px 24px -12px rgba(15, 23, 42, 0.12);
+  will-change: transform, opacity;
+  animation: bkCardIn 0.48s var(--bk-ease) both;
   transition:
     border-color 0.22s var(--bk-ease),
     box-shadow 0.28s var(--bk-ease),
     transform 0.28s var(--bk-ease);
 }
+
+.product-card:nth-child(2) { animation-delay: 0.04s; }
+.product-card:nth-child(3) { animation-delay: 0.08s; }
+.product-card:nth-child(4) { animation-delay: 0.12s; }
+.product-card:nth-child(5) { animation-delay: 0.16s; }
+.product-card:nth-child(n + 6) { animation-delay: 0.2s; }
 
 .product-card:active {
   transform: scale(0.985);
@@ -565,7 +581,7 @@
     box-shadow:
       0 16px 30px -12px rgba(15, 23, 42, 0.16),
       0 6px 14px -4px rgba(12, 131, 31, 0.14);
-    transform: translateY(-4px);
+    transform: translate3d(0, -4px, 0);
   }
 
   .product-card:hover .product-card__img {
@@ -585,7 +601,7 @@
   .pagination__btn:hover:not(:disabled):not(.is-active) {
     border-color: var(--bk-green);
     color: var(--bk-green);
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
   }
 }
 
@@ -721,6 +737,7 @@
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .product-section::before,
+  .product-section__meta,
   .product-card,
   .product-card__img,
   .product-card__btn,
@@ -742,7 +759,6 @@
    RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
    Upar ka design same hai, ye sirf overrides hain
    ========================================================= */
-/* width:100% + padding/border wale elements card/screen se bahar na nikle */
 .product-section,
 .product-section *,
 .product-section *::before,

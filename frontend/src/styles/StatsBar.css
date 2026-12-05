@@ -16,8 +16,8 @@
 }
 
 @keyframes sbFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
 }
 
 @keyframes sbDot {
@@ -26,8 +26,13 @@
 }
 
 @keyframes sbReveal {
-  from { opacity: 0; transform: translateY(40px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.97); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes sbCardIn {
+  from { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.97); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes sbShine {
@@ -85,6 +90,8 @@
   max-width: 620px;
   margin: 0 auto 38px;
   text-align: center;
+  will-change: transform, opacity;
+  animation: sbCardIn 0.55s var(--sb-ease) both;
 }
 
 .stats-section__eyebrow {
@@ -152,11 +159,18 @@
     0 20px 40px rgba(2, 30, 8, 0.25);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
+  will-change: transform, opacity;
+  animation: sbCardIn 0.55s var(--sb-ease) both;
   transition:
     transform 0.35s var(--sb-ease),
     border-color 0.25s ease,
     box-shadow 0.3s ease;
 }
+
+.stats-card:nth-child(1) { animation-delay: 0.06s; }
+.stats-card:nth-child(2) { animation-delay: 0.14s; }
+.stats-card:nth-child(3) { animation-delay: 0.22s; }
+.stats-card:nth-child(4) { animation-delay: 0.3s; }
 
 /* shine sweep */
 .stats-card::after {
@@ -187,6 +201,7 @@
   border-radius: 18px;
   box-shadow: 0 8px 18px rgba(2, 30, 8, 0.2);
   animation: sbFloat 4s ease-in-out infinite;
+  transition: transform 0.3s var(--sb-ease), background-color 0.25s ease;
 }
 
 .stats-card__icon svg {
@@ -251,12 +266,16 @@
 /* ---------- Hover (sirf real hover devices) ---------- */
 @media (hover: hover) {
   .stats-card:hover {
-    transform: translateY(-8px);
+    transform: translate3d(0, -8px, 0);
     border-color: rgba(248, 203, 70, 0.7);
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.3) inset,
       0 28px 50px rgba(2, 30, 8, 0.35),
       0 0 0 4px rgba(248, 203, 70, 0.12);
+  }
+
+  .stats-card:hover .stats-card__icon {
+    transform: scale(1.08);
   }
 }
 
@@ -338,7 +357,6 @@
    RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
    Upar ka design same hai, ye sirf overrides hain
    ========================================================= */
-/* width:100% + padding/border wale elements card/screen se bahar na nikle */
 .stats-section,
 .stats-section *,
 .stats-section *::before,

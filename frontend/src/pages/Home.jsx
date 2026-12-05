@@ -29,7 +29,7 @@ const Home = ({
   };
 
   return (
-    <main>
+    <main className="home-main">
       <HeroSlider />
       <CategoryFilter
         selectedCategory={selectedCategory}
