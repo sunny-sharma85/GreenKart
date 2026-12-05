@@ -686,3 +686,131 @@
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
+   Upar ka design same hai, ye sirf overrides hain
+   ========================================================= */
+/* width:100% + padding/border wale elements card/screen se bahar na nikle */
+.admin-page,
+.admin-page *,
+.admin-page *::before,
+.admin-page *::after {
+  box-sizing: border-box;
+}
+
+.admin-page {
+  overflow-x: clip;
+}
+
+.admin-shell,
+.admin-panel,
+.add-item-grid > *,
+.form-row > *,
+.form-group {
+  min-width: 0;
+}
+
+/* tabs phone pe swipe ho sakte hain */
+.admin-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-tab {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.search-field {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.order-right-meta {
+  flex-wrap: wrap;
+}
+
+.buyer-name,
+.buyer-email,
+.order-chip,
+.preview-title,
+.recent-added-box li {
+  overflow-wrap: anywhere;
+}
+
+.recent-added-box li {
+  gap: 10px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .form-row.three-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-header {
+    align-items: flex-start;
+  }
+
+  .admin-header-actions {
+    width: 100%;
+  }
+
+  .admin-header-actions > * {
+    flex: 1 1 auto;
+  }
+
+  .search-field {
+    flex-basis: 100%;
+  }
+
+  .order-right-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .status-select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .admin-toast {
+    align-items: flex-start;
+  }
+
+  .form-group input,
+  .form-group select,
+  .search-field input {
+    font-size: 16px; /* iOS zoom avoid */
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-shell {
+    padding: 0 12px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+}

@@ -596,3 +596,143 @@
     transform: none !important;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
+   Upar ka design same hai, ye sirf overrides hain
+   ========================================================= */
+/* width:100% + padding/border wale elements card/screen se bahar na nikle */
+.hero-section,
+.hero-section *,
+.hero-section *::before,
+.hero-section *::after {
+  box-sizing: border-box;
+}
+
+/* Fixed height ki jagah min-height: text/CTA kabhi cut nahi hoga */
+.hero-section {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.hero-wrapper {
+  height: auto;
+  min-height: clamp(250px, 36vw, 400px);
+  box-sizing: border-box;
+}
+
+.hero-track {
+  height: auto;
+  min-height: inherit;
+  align-items: stretch;
+}
+
+.hero-slide {
+  height: auto;
+  min-height: clamp(250px, 36vw, 400px);
+  max-width: 100%;
+  padding-top: 28px;
+  padding-bottom: 56px; /* dots ke liye jagah */
+  box-sizing: border-box;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.hero-title {
+  overflow-wrap: anywhere;
+}
+
+/* image ki height ab width se aati hai (aspect-ratio), isliye slide ko stretch nahi karti */
+.hero-image-box {
+  align-self: center;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 7 / 5;
+  max-height: 340px;
+}
+
+.hero-image-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .hero-wrapper,
+  .hero-slide {
+    min-height: 236px;
+  }
+
+  .hero-slide {
+    gap: 10px;
+    padding: 22px 16px 48px;
+  }
+
+  .hero-content {
+    flex: 1 1 0;
+  }
+
+  .hero-image-box {
+    flex: 0 0 36%;
+    aspect-ratio: 3 / 4;
+    max-height: 170px;
+  }
+
+  .hero-cta {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-wrapper,
+  .hero-slide {
+    min-height: 220px;
+  }
+
+  .hero-slide {
+    padding: 20px 14px 46px;
+  }
+
+  .hero-image-box {
+    flex-basis: 34%;
+    max-height: 150px;
+  }
+
+  .hero-title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .hero-tag {
+    font-size: 0.56rem;
+    padding: 3px 8px;
+  }
+
+  .hero-cta {
+    padding: 8px 13px;
+    font-size: 0.76rem;
+  }
+}
+
+/* phone landscape */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero-wrapper,
+  .hero-slide {
+    min-height: 220px;
+  }
+
+  .hero-slide {
+    padding-top: 16px;
+    padding-bottom: 40px;
+  }
+
+  .hero-subtitle {
+    display: none;
+  }
+}

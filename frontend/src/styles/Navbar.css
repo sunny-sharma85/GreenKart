@@ -523,3 +523,112 @@
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
+   Upar ka design same hai, ye sirf overrides hain
+   ========================================================= */
+/* width:100% + padding/border wale elements card/screen se bahar na nikle */
+.navbar,
+.navbar *,
+.navbar *::before,
+.navbar *::after {
+  box-sizing: border-box;
+}
+
+/* logged-in profile pill (JSX me inline-style hai, isliye yahan se control) */
+.nav-actions > div:not(.search-box) {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] {
+  max-width: 100%;
+}
+
+.nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] > span:last-child {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tablet bhi hamburger layout (links + search itni jagah me fit nahi hote) */
+@media (max-width: 1024px) {
+  :root {
+    --nav-h: 62px;
+  }
+
+  .nav-links,
+  .search-box {
+    display: none;
+  }
+
+  .navbar-container {
+    padding: 3px 14px 0;
+    gap: 10px;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+/* Profile popup phone pe screen se bahar na jaye */
+@media (max-width: 560px) {
+  .nav-actions > div:not(.search-box) [role="dialog"] {
+    position: fixed !important;
+    top: calc(var(--nav-h) + 8px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-height: calc(100dvh - var(--nav-h) - 24px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --nav-h: 58px;
+  }
+
+  .navbar-container {
+    padding: 3px 12px 0;
+    gap: 8px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] > span:last-child {
+    max-width: 72px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] {
+    padding: 6px 9px !important;
+  }
+
+  .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] > span:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-logo {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .mobile-drawer {
+    max-height: calc(100dvh - var(--nav-h));
+  }
+}

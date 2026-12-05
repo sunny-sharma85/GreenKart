@@ -148,3 +148,56 @@
     padding: 18px 16px;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
+   Upar ka design same hai, ye sirf overrides hain
+   ========================================================= */
+/* width:100% + padding/border wale elements card/screen se bahar na nikle */
+.policy-page,
+.policy-page *,
+.policy-page *::before,
+.policy-page *::after {
+  box-sizing: border-box;
+}
+
+.policy-page {
+  overflow-x: clip;
+}
+
+.policy-container > * {
+  min-width: 0;
+}
+
+.policy-title {
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.2rem);
+}
+
+.policy-intro,
+.policy-heading,
+.policy-points li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .policy-brand-pill {
+    margin-right: 8px;
+  }
+
+  .policy-points {
+    padding-left: 16px;
+  }
+
+  .policy-footer-note {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .policy-page {
+    padding: 28px 12px 44px;
+  }
+}

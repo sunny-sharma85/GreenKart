@@ -264,3 +264,70 @@
     font-size: 1.38rem;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
+   Upar ka design same hai, ye sirf overrides hain
+   ========================================================= */
+/* width:100% + padding/border wale elements card/screen se bahar na nikle */
+.auth-page,
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+  box-sizing: border-box;
+}
+
+@supports (height: 100dvh) {
+  .auth-page {
+    min-height: calc(100dvh - 140px);
+  }
+}
+
+.auth-card {
+  min-width: 0;
+}
+
+.label-row {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.auth-title,
+.auth-subtitle,
+.auth-alert {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 24px 12px;
+  }
+
+  .auth-group input {
+    font-size: 16px; /* iOS zoom avoid */
+  }
+
+  .auth-tab {
+    padding: 10px 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .auth-card {
+    padding: 22px 14px;
+  }
+}
+
+/* phone landscape / keyboard khulne par card kat na jaye */
+@media (max-height: 560px) {
+  .auth-page {
+    align-items: flex-start;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .auth-header {
+    margin-bottom: 14px;
+  }
+}

@@ -332,3 +332,62 @@
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE FIXES (v2) — phone/tablet pe content cut na ho
+   Upar ka design same hai, ye sirf overrides hain
+   ========================================================= */
+/* width:100% + padding/border wale elements card/screen se bahar na nikle */
+.stats-section,
+.stats-section *,
+.stats-section *::before,
+.stats-section *::after {
+  box-sizing: border-box;
+}
+
+.stats-grid > *,
+.stats-card {
+  min-width: 0;
+}
+
+.stats-card__number {
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+.stats-section__title,
+.stats-card__label,
+.stats-card__subtext {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 641px) and (max-width: 1000px) {
+  .stats-card__subtext {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-section__title {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  .stats-section__subtitle {
+    font-size: 0.88rem;
+  }
+
+  .stats-card__number {
+    font-size: clamp(1.6rem, 7.5vw, 2.2rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .stats-card {
+    padding: 18px 14px 16px;
+  }
+
+  .stats-card__subtext {
+    max-width: none;
+  }
+}
