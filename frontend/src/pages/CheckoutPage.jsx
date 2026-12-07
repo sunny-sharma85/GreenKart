@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
+import { loadRazorpay } from "../utils/loadRazorpay";
 import "../styles/CheckoutPage.css";
 
 const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
@@ -137,8 +138,15 @@ const CheckoutPage = ({ clearCartAction, onOrderPlaced }) => {
     const keyId = import.meta.env.VITE_RAZORPAY_KEY_ID;
     const apiUrl = API_BASE_URL;
 
-    if (!window.Razorpay || !keyId) {
+    if (!keyId) {
       setErrorMsg("Razorpay key is not set");
+      setIsProcessing(false);
+      return;
+    }
+
+    const isLoaded = await loadRazorpay();
+    if (!isLoaded || !window.Razorpay) {
+      setErrorMsg("Razorpay SDK load nahi ho paaya. Please try again.");
       setIsProcessing(false);
       return;
     }
