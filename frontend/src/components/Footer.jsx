@@ -94,7 +94,12 @@ const Footer = () => {
               <ul>
                 {categoryLinks.map((link) => (
                   <li key={link.name}>
-                    <Link to={link.to} className="footer-link">
+                    <Link
+                      to={link.to}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-link"
+                    >
                       {link.name}
                     </Link>
                   </li>
