@@ -5,10 +5,10 @@ const Footer = () => {
   const { pathname } = useLocation();
 
   const categoryLinks = [
-    { name: "All Products", to: "/products", category: "All" },
-    { name: "Electronics", to: "/products", category: "Electronics" },
-    { name: "Clothes", to: "/products", category: "Clothes" },
-    { name: "Grocery", to: "/products", category: "Grocery" },
+    { name: "All Products", to: "/", category: "All" },
+    { name: "Electronics", to: "/", category: "Electronics" },
+    { name: "Clothes", to: "/", category: "Clothes" },
+    { name: "Grocery", to: "/", category: "Grocery" },
   ];
 
   const companyLinks = [
@@ -19,8 +19,13 @@ const Footer = () => {
   ];
 
   const handleCategoryClick = () => {
-    if (pathname === "/products") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (pathname === "/") {
+      const target = document.getElementById("products-section");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
   };
 
