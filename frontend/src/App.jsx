@@ -21,6 +21,7 @@ import CheckoutPage from "./pages/CheckoutPage";
 import ProfilePage from "./pages/ProfilePage";
 import AdminPage from "./pages/AdminPage";
 import ScrollToTop from "./components/ScrollToTop";
+import ChatBot from "./components/Chatbot"
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("token");
@@ -133,6 +134,7 @@ const AppContent = () => {
       </Routes>
 
       <Footer />
+      <ChatBot/>
     </>
   );
 };
