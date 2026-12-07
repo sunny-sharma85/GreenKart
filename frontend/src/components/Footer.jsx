@@ -1,12 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "../styles/Footer.css";
 
 const Footer = () => {
+  const { pathname } = useLocation();
+
   const categoryLinks = [
-    { name: "All Products", to: "/products" },
-    { name: "Electronics", to: "/electronics" },
-    { name: "Clothes", to: "/clothes" },
-    { name: "Grocery", to: "/grocery" },
+    { name: "All Products", to: "/products", category: "All" },
+    { name: "Electronics", to: "/products", category: "Electronics" },
+    { name: "Clothes", to: "/products", category: "Clothes" },
+    { name: "Grocery", to: "/products", category: "Grocery" },
   ];
 
   const companyLinks = [
@@ -15,6 +17,12 @@ const Footer = () => {
     { name: "Privacy Policy", to: "/privacy" },
     { name: "Terms of Service", to: "/terms" },
   ];
+
+  const handleCategoryClick = () => {
+    if (pathname === "/products") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <footer className="footer">
@@ -96,8 +104,8 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       to={link.to}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      state={{ category: link.category }}
+                      onClick={handleCategoryClick}
                       className="footer-link"
                     >
                       {link.name}
