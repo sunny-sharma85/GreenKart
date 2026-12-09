@@ -71,6 +71,7 @@
   top: 0;
   z-index: 100;
   width: 100%;
+  max-width: 100%;
   background: linear-gradient(
     90deg,
     rgba(255, 248, 220, 0.96) 0%,
@@ -97,15 +98,19 @@
 
 .navbar-container {
   max-width: 1280px;
+  width: 100%;
   height: var(--nav-h);
   margin: 0 auto;
   padding: 3px 18px 0;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 22px;
+  min-width: 0;
   transition: height 0.25s var(--nav-ease), padding 0.25s var(--nav-ease);
 }
 
+/* ---------- Brand ---------- */
 .brand-logo {
   flex-shrink: 0;
   font-size: 1.55rem;
@@ -130,6 +135,7 @@
   transform: scale(0.96);
 }
 
+/* ---------- Desktop links ---------- */
 .nav-links {
   display: flex;
   align-items: center;
@@ -162,6 +168,7 @@
   transition: transform 0.28s var(--nav-ease);
 }
 
+/* ---------- Right controls ---------- */
 .nav-actions {
   flex: 1;
   min-width: 0;
@@ -171,6 +178,7 @@
   gap: 12px;
 }
 
+/* Logged-in profile pill wrapper */
 .nav-actions > div:not(.search-box) {
   min-width: 0;
   flex-shrink: 1;
@@ -178,6 +186,7 @@
 
 .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] {
   max-width: 100%;
+  min-width: 0;
 }
 
 .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] > span:last-child {
@@ -187,6 +196,7 @@
   white-space: nowrap;
 }
 
+/* ---------- Search ---------- */
 .search-box {
   flex: 1;
   max-width: 480px;
@@ -243,6 +253,7 @@
   transform: scale(1.06);
 }
 
+/* ---------- Account icon button ---------- */
 .icon-btn {
   flex-shrink: 0;
   width: 42px;
@@ -275,6 +286,7 @@
   flex-shrink: 0;
 }
 
+/* ---------- Cart button ---------- */
 .cart-btn {
   position: relative;
   flex-shrink: 0;
@@ -323,6 +335,7 @@
   animation: navBadgePop 0.35s var(--nav-ease);
 }
 
+/* ---------- Hamburger (mobile / tablet) ---------- */
 .mobile-menu-btn {
   display: none;
   flex-shrink: 0;
@@ -347,11 +360,13 @@
   transform: scale(0.92);
 }
 
+/* ---------- Mobile drawer ---------- */
 .mobile-drawer {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
+  z-index: 200;
   transform-origin: top center;
   max-height: calc(100dvh - var(--nav-h));
   overflow-y: auto;
@@ -427,6 +442,7 @@
   transform: translateX(3px);
 }
 
+/* ---------- Focus (keyboard) ---------- */
 .brand-logo:focus-visible,
 .nav-link:focus-visible,
 .icon-btn:focus-visible,
@@ -437,6 +453,7 @@
   outline-offset: 2px;
 }
 
+/* ---------- Hover (real hover devices) ---------- */
 @media (hover: hover) {
   .brand-logo:hover span {
     transform: translateY(-2px) scale(1.25);
@@ -485,6 +502,9 @@
   }
 }
 
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
 @media (max-width: 1100px) {
   .navbar-container {
     gap: 14px;
@@ -507,20 +527,23 @@
 
   .nav-links,
   .search-box {
-    display: none;
+    display: none !important;
   }
 
   .navbar-container {
     padding: 3px 14px 0;
     gap: 10px;
+    flex-wrap: nowrap;
   }
 
   .nav-actions {
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
   }
 
   .mobile-menu-btn {
-    display: inline-flex;
+    display: inline-flex !important;
+    flex-shrink: 0;
   }
 }
 
@@ -543,20 +566,25 @@
   }
 
   .navbar-container {
-    padding: 3px 12px 0;
-    gap: 8px;
+    padding: 3px 10px 0;
+    gap: 6px;
   }
 
   .brand-logo {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
 
   .nav-actions {
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] {
+    padding: 5px 9px !important;
+    font-size: 12px !important;
   }
 
   .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] > span:last-child {
-    max-width: 72px;
+    max-width: 60px;
   }
 
   .icon-btn,
@@ -567,8 +595,8 @@
 
   .cart-btn {
     height: 38px;
-    padding: 0 11px;
-    gap: 6px;
+    padding: 0 10px;
+    gap: 5px;
   }
 
   .cart-text {
@@ -584,7 +612,7 @@
 
 @media (max-width: 380px) {
   .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] {
-    padding: 6px 9px !important;
+    padding: 5px 8px !important;
   }
 
   .nav-actions > div:not(.search-box) > button[aria-label="Open Profile Popup"] > span:last-child {
@@ -594,7 +622,18 @@
 
 @media (max-width: 340px) {
   .brand-logo {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+  }
+
+  .icon-btn,
+  .mobile-menu-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .cart-btn {
+    height: 35px;
+    padding: 0 8px;
   }
 }
 
