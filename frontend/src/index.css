@@ -1,5 +1,5 @@
 :root {
-  --font-display: "Syne", sans-serif;
+  --font-display: "Syne", "Bricolage Grotesque", sans-serif;
   --font-body: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -9,16 +9,16 @@ body {
   font-size: 0.98rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Eye-catching headings, brand & pills */
 h1,
 .admin-title,
 .profile-brand,
 .admin-brand {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 h2,
@@ -28,7 +28,7 @@ h3,
 .order-total {
   font-family: var(--font-body);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -43,11 +43,11 @@ button,
 @keyframes portfolioDriftIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.992);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -59,19 +59,33 @@ button,
 }
 
 .home-main > *:nth-child(1) {
-  animation: portfolioDriftIn 0.7s var(--pf-ease) 0.04s both;
+  animation: portfolioDriftIn 0.5s var(--pf-ease) 0.02s both;
 }
 
 .home-main > *:nth-child(2) {
-  animation: portfolioDriftIn 0.7s var(--pf-ease) 0.14s both;
+  animation: portfolioDriftIn 0.5s var(--pf-ease) 0.08s both;
 }
 
 .home-main > *:nth-child(3) {
-  animation: portfolioDriftIn 0.75s var(--pf-ease) 0.24s both;
+  animation: portfolioDriftIn 0.5s var(--pf-ease) 0.14s both;
 }
 
 .home-main > *:nth-child(4) {
-  animation: portfolioDriftIn 0.75s var(--pf-ease) 0.32s both;
+  animation: portfolioDriftIn 0.5s var(--pf-ease) 0.2s both;
+}
+
+@media (max-width: 768px) {
+  h1,
+  .admin-title,
+  .profile-brand,
+  .admin-brand {
+    letter-spacing: 0;
+    word-spacing: 0.04em;
+  }
+
+  .home-main > * {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
