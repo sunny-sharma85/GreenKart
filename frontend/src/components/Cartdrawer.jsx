@@ -61,6 +61,7 @@ const CartDrawer = () => {
         className={`cart-drawer ${isOpen ? "is-open" : ""}`}
         role="dialog"
         aria-modal="true"
+        aria-hidden={!isOpen}
         aria-label="Shopping Cart"
       >
         <div className="cart-drawer__header">
@@ -81,7 +82,9 @@ const CartDrawer = () => {
         {subtotal > 0 && (
           <div className="cart-drawer__banner">
             {amountLeftForFreeDelivery === 0 ? (
-              <span>You unlocked <strong>Free Delivery</strong>!</span>
+              <span>
+                You unlocked <strong>Free Delivery</strong>!
+              </span>
             ) : (
               <span>
                 Add <strong>₹{amountLeftForFreeDelivery}</strong> more for{" "}
@@ -120,6 +123,7 @@ const CartDrawer = () => {
                       src={item.image}
                       alt={item.name}
                       className="cart-item__img"
+                      loading="lazy"
                     />
                   )}
 
