@@ -13,6 +13,7 @@ import "../styles/ProductsGrid.css";
 
 const ITEMS_PER_PAGE = 20;
 const API_BASE_URL = "https://greenkart-0vx4.onrender.com";
+const PRODUCTS_CACHE_KEY = "greenkart_products_cache_v1";
 
 const FALLBACK_IMG =
   "data:image/svg+xml;utf8," +
@@ -23,6 +24,25 @@ const FALLBACK_IMG =
     </svg>`
   );
 
+const readCachedProducts = () => {
+  try {
+    const raw = localStorage.getItem(PRODUCTS_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeCachedProducts = (list) => {
+  try {
+    localStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify(list));
+  } catch {
+    // ignore storage quota errors
+  }
+};
+
 const ProductGrid = ({
   products: propProducts,
   selectedCategory = "All",
@@ -32,8 +52,12 @@ const ProductGrid = ({
   const hasNonEmptyPropProducts =
     Array.isArray(propProducts) && propProducts.length > 0;
 
-  const [fetchedProducts, setFetchedProducts] = useState([]);
-  const [loading, setLoading] = useState(!hasNonEmptyPropProducts);
+  const [fetchedProducts, setFetchedProducts] = useState(() =>
+    hasNonEmptyPropProducts ? [] : readCachedProducts()
+  );
+  const [loading, setLoading] = useState(() =>
+    hasNonEmptyPropProducts ? false : readCachedProducts().length === 0
+  );
   const [fetchError, setFetchError] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [addedId, setAddedId] = useState(null);
@@ -52,12 +76,22 @@ const ProductGrid = ({
     }
 
     let isActive = true;
+    const cached = readCachedProducts();
+    if (cached.length > 0) {
+      setFetchedProducts(cached);
+      setLoading(false);
+    }
 
     const loadProductsFromBackend = async () => {
-      setLoading(true);
+      if (cached.length === 0) {
+        setLoading(true);
+      }
       setFetchError("");
+
       try {
-        const { data } = await axios.get(`${API_BASE_URL}/api/products`);
+        const { data } = await axios.get(`${API_BASE_URL}/api/products`, {
+          timeout: 15000,
+        });
         if (!isActive) return;
 
         const list = Array.isArray(data)
@@ -69,13 +103,18 @@ const ProductGrid = ({
           : [];
 
         setFetchedProducts(list);
+        writeCachedProducts(list);
       } catch (err) {
         if (!isActive) return;
-        setFetchError(
-          err?.response?.data?.message ||
-            err?.message ||
-            "Failed to load products"
-        );
+        if (cached.length === 0) {
+          setFetchError(
+            err?.code === "ECONNABORTED"
+              ? "Server is waking up, please wait a moment and retry."
+              : err?.response?.data?.message ||
+                err?.message ||
+                "Failed to load products"
+          );
+        }
       } finally {
         if (isActive) setLoading(false);
       }
@@ -299,7 +338,7 @@ const ProductGrid = ({
               {normalizedQuery ? ` for "${searchQuery.trim()}"` : ""}.
             </p>
           ) : (
-            paginatedProducts.map((product) => {
+            paginatedProducts.map((product, index) => {
               const productId = product._id || product.id;
               const hasDiscount =
                 product.oldPrice && product.oldPrice > product.price;
@@ -322,7 +361,8 @@ const ProductGrid = ({
                     <img
                       src={product.image || FALLBACK_IMG}
                       alt={product.name}
-                      loading="eager"
+                      loading={index < 4 ? "eager" : "lazy"}
+                      decoding="async"
                       className="product-card__img"
                       onError={(e) => {
                         e.currentTarget.onerror = null;
